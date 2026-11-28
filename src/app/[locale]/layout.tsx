@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../globals.css";
@@ -77,7 +76,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const t = getDictionary(locale);
 
   return (
@@ -89,7 +87,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <head>
         {/* Blocking on purpose: a tiny same-origin script that sets the theme before first paint. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/theme-init.js" nonce={nonce} suppressHydrationWarning />
+        <script src="/theme-init.js" suppressHydrationWarning />
       </head>
       <body className="min-h-dvh antialiased">
         <a

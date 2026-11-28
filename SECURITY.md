@@ -7,7 +7,8 @@ Please email **mehmetyuksell475@gmail.com** with details and steps to reproduce.
 ## What the codebase already does
 
 - [x] **Minimal attack surface** — no database, auth, admin panel, API routes, forms or user-generated content. Contact uses `mailto:` plus a copy-to-clipboard button.
-- [x] **Strict, nonce-based Content-Security-Policy** generated per request in `src/proxy.ts`: no `unsafe-eval` in production, `'strict-dynamic'` scripts, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`. Only inline style _attributes_ are allowed (`style-src-attr`), which cannot execute code.
+- [x] **Fully static site**: every page is prerendered at build time and served from the CDN. No code runs per request, so a runtime failure cannot produce a 500.
+- [x] **Content-Security-Policy** in `next.config.ts`: scripts and styles only from the site itself, no `unsafe-eval` in production, `object-src 'none'`, `frame-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`. Trade-off: a static page cannot carry a per-request nonce and Next.js inlines its page data as scripts, so `script-src` allows `'unsafe-inline'`. With no user input and no third-party scripts there is nothing to inject; a nonce-based CSP would need server rendering on every request.
 - [x] **Security headers** in `next.config.ts`: HSTS (2 years, `includeSubDomains`, `preload`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` and a restrictive `Permissions-Policy`.
 - [x] `poweredByHeader: false`, and no production browser source maps.
 - [x] No `dangerouslySetInnerHTML`, `eval` or inline event handlers. JSON-LD is rendered as escaped text.
@@ -48,4 +49,4 @@ Prefer an authenticator app or a hardware key over SMS, and store the recovery c
 ### Hosting
 
 - [ ] **Enforce HTTPS only**, so HTTP requests redirect to HTTPS.
-- [ ] Confirm the response headers reach the browser, e.g. with `curl -I https://mehmetyuksel.online/en` or [securityheaders.com](https://securityheaders.com). The CSP and headers above only apply when the site runs on a Next.js server (`next start` or an equivalent runtime).
+- [ ] Confirm the response headers reach the browser, e.g. with `curl -I https://mehmetyuksel.online/en` or [securityheaders.com](https://securityheaders.com). The CSP and headers above are set by `next.config.ts`, so they apply on Vercel and with `next start`, not on a plain static file host.

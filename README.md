@@ -52,7 +52,6 @@ src/
     ui/         small reusable building blocks
   data/         editable content
   lib/          i18n, fonts, helpers
-  proxy.ts      per-request CSP nonce + locale redirects
 ```
 
 See [SECURITY.md](SECURITY.md) for the security setup and the manual hardening checklist.

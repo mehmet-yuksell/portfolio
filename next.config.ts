@@ -1,8 +1,32 @@
 import type { NextConfig } from "next";
 
-// Static security headers. The Content-Security-Policy is set per request in
-// src/proxy.ts because it carries a fresh nonce.
+const isDev = process.env.NODE_ENV === "development";
+
+// Every page is prerendered at build time and served from the CDN, so nothing runs per request
+// and a runtime failure cannot turn into a 500. That rules out a per-request nonce: Next.js inlines
+// its page data as <script> tags, so scripts need 'unsafe-inline'. The site has no user input and
+// no third-party scripts; every other directive stays as strict as before.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "media-src 'none'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "child-src 'none'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
@@ -60,6 +84,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  // Handled by the CDN's routing layer (no function runs): "/" → default locale.
+  async redirects() {
+    return [{ source: "/", destination: "/en", permanent: true }];
   },
 };
 
