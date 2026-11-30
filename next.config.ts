@@ -66,6 +66,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // src/app/global-not-found.tsx: a static, bilingual 404 for every unmatched URL. The root layout
+    // lives under [locale], so there is no single layout a regular not-found page could use.
+    globalNotFound: true,
+  },
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
   images: {

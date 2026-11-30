@@ -15,7 +15,7 @@ Please email **mehmetyuksell475@gmail.com** with details and steps to reproduce.
 - [x] Every external link uses `rel="noopener noreferrer"`.
 - [x] Images are local only (`images.remotePatterns` is empty and SVG optimisation is disabled).
 - [x] Fonts are self-hosted via `next/font`. No third-party scripts, trackers, analytics or CDNs.
-- [x] Error boundaries never render error messages or stack traces. There is a custom 404 page.
+- [x] Error boundaries never render error messages or stack traces. There is a custom, bilingual 404 page (`src/app/global-not-found.tsx`), served statically for every unknown URL.
 - [x] No secrets in the repo. `.env*` files are git-ignored and `.env.example` documents that none are needed.
 - [x] Exact dependency versions, a committed `package-lock.json` and `npm audit` in CI.
 - [x] Dependabot for npm and GitHub Actions (`.github/dependabot.yml`).
