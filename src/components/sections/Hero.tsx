@@ -8,7 +8,7 @@ import { HeroIntro } from "./HeroIntro";
 import { TerminalCard } from "./TerminalCard";
 
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const modules = terminalModules.map((m) => ({ name: m.name[locale], tools: m.tools }));
+  const modules = terminalModules.map((name) => name[locale]);
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">

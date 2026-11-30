@@ -65,21 +65,10 @@ export const skills: Skill[] = [
   },
 ];
 
-export interface TerminalModule {
-  name: Localized;
-  /** Tools shown next to the name. Tech names, so the same in both languages. */
-  tools: string[];
-}
-
-/**
- * The hero terminal card, aimed at data engineering and AI. It lists areas and the tools used in
- * each, with no proficiency levels.
- */
-export const terminalModules: TerminalModule[] = [
-  { name: { en: "Python", tr: "Python" }, tools: ["NumPy", "pytest", "Streamlit"] },
-  { name: { en: "Data", tr: "Veri" }, tools: ["pandas", "ETL", "Plotly"] },
-  { name: { en: "AI", tr: "Yapay Zekâ" }, tools: ["scikit-learn", "LLM", "RAG"] },
-  { name: { en: "SQL", tr: "SQL" }, tools: ["PostgreSQL", "SQL Server"] },
+/** The hero terminal card: the two areas the work is aimed at, with no levels or tool lists. */
+export const terminalModules: Localized[] = [
+  { en: "AI", tr: "Yapay Zekâ" },
+  { en: "Data", tr: "Veri" },
 ];
 
 /** Smaller tools shown as chips under the skill grid. */

@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 interface TerminalCardProps {
   title: string;
   label: string;
-  modules: { name: string; tools: string[] }[];
+  modules: string[];
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -42,19 +42,16 @@ export function TerminalCard({ title, label, modules }: TerminalCardProps) {
           <ul className="divide-y divide-border border-y border-border">
             {modules.map((module, i) => (
               <motion.li
-                key={module.name}
+                key={module}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 + i * 0.12, ease }}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3"
+                className="flex items-baseline gap-2 py-3 text-fg"
               >
-                <span className="flex items-baseline gap-2 text-fg">
-                  <span aria-hidden="true" className="text-accent-strong">
-                    ▸
-                  </span>
-                  {module.name}
+                <span aria-hidden="true" className="text-accent-strong">
+                  ▸
                 </span>
-                <span className="text-subtle">{module.tools.join(" · ")}</span>
+                {module}
               </motion.li>
             ))}
           </ul>
