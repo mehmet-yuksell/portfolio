@@ -2,13 +2,13 @@ import { ArrowRight, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { Dictionary } from "@/data/dictionaries";
 import { site, stats } from "@/data/site";
-import { terminalSkills as terminalSkillList } from "@/data/skills";
+import { terminalModules } from "@/data/skills";
 import type { Locale } from "@/lib/i18n";
 import { HeroIntro } from "./HeroIntro";
 import { TerminalCard } from "./TerminalCard";
 
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const terminalSkills = terminalSkillList.map((s) => ({ name: s.name[locale], level: s.level }));
+  const modules = terminalModules.map((m) => ({ name: m.name[locale], tools: m.tools }));
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
@@ -69,11 +69,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         </HeroIntro>
 
         <div className="w-full max-w-md justify-self-center lg:max-w-none">
-          <TerminalCard
-            title={t.hero.terminalTitle}
-            label={t.skills.title}
-            skills={terminalSkills}
-          />
+          <TerminalCard title={t.hero.terminalTitle} label={t.skills.title} modules={modules} />
         </div>
       </div>
 

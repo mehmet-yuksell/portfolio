@@ -5,12 +5,12 @@ import { motion } from "motion/react";
 interface TerminalCardProps {
   title: string;
   label: string;
-  skills: { name: string; level: number }[];
+  modules: { name: string; tools: string[] }[];
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function TerminalCard({ title, label, skills }: TerminalCardProps) {
+export function TerminalCard({ title, label, modules }: TerminalCardProps) {
   return (
     <motion.figure
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -36,26 +36,26 @@ export function TerminalCard({ title, label, skills }: TerminalCardProps) {
             <span className="text-accent-strong">$</span> python skills.py --profile
           </p>
           <p className="text-subtle">
-            <span className="text-success">✓</span> loaded {skills.length} modules
+            <span className="text-success">✓</span> loaded {modules.length} modules
           </p>
 
-          <ul className="space-y-4">
-            {skills.map((skill, i) => (
-              <li key={skill.name}>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-fg">{skill.name}</span>
-                  <span className="text-subtle">{skill.level}%</span>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
-                  <motion.div
-                    className="h-full origin-left rounded-full bg-gradient-to-r from-accent-2 to-accent-strong"
-                    style={{ width: `${skill.level}%` }}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 1.1, delay: 0.7 + i * 0.12, ease }}
-                  />
-                </div>
-              </li>
+          <ul className="divide-y divide-border border-y border-border">
+            {modules.map((module, i) => (
+              <motion.li
+                key={module.name}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.7 + i * 0.12, ease }}
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3"
+              >
+                <span className="flex items-baseline gap-2 text-fg">
+                  <span aria-hidden="true" className="text-accent-strong">
+                    ▸
+                  </span>
+                  {module.name}
+                </span>
+                <span className="text-subtle">{module.tools.join(" · ")}</span>
+              </motion.li>
             ))}
           </ul>
 

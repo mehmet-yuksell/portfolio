@@ -65,16 +65,22 @@ export const skills: Skill[] = [
   },
 ];
 
-/**
- * Skills shown in the hero terminal card, in this order (picked by icon from `skills`, so names and
- * levels always match the skill grid). Python, data and AI first, then web development, which most
- * of the projects are built with.
- */
-const terminalOrder: Skill["icon"][] = ["code", "chart", "brain", "globe"];
+export interface TerminalModule {
+  name: Localized;
+  /** Tools shown next to the name. Tech names, so the same in both languages. */
+  tools: string[];
+}
 
-export const terminalSkills: Skill[] = terminalOrder.flatMap((icon) =>
-  skills.filter((skill) => skill.icon === icon),
-);
+/**
+ * The hero terminal card, aimed at data engineering and AI. It lists areas and the tools used in
+ * each, with no proficiency levels.
+ */
+export const terminalModules: TerminalModule[] = [
+  { name: { en: "Python", tr: "Python" }, tools: ["NumPy", "pytest", "Streamlit"] },
+  { name: { en: "Data", tr: "Veri" }, tools: ["pandas", "ETL", "Plotly"] },
+  { name: { en: "AI", tr: "Yapay Zekâ" }, tools: ["scikit-learn", "LLM", "RAG"] },
+  { name: { en: "SQL", tr: "SQL" }, tools: ["PostgreSQL", "SQL Server"] },
+];
 
 /** Smaller tools shown as chips under the skill grid. */
 export const toolbox: string[] = [
