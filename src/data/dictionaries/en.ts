@@ -43,7 +43,6 @@ export const en = {
     title: "Skills",
     intro: "What I work with day to day, and where I'm heading next.",
     toolbox: "Also in the toolbox",
-    proficiency: "Proficiency",
   },
   about: {
     label: "About me",

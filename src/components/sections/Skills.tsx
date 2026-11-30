@@ -1,10 +1,10 @@
 import {
   Brain,
+  ChartColumnBig,
   ChartNoAxesCombined,
-  CodeXml,
-  GitBranch,
-  Globe,
-  Sheet,
+  Database,
+  Sparkles,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,15 +13,14 @@ import { Tag } from "@/components/ui/Tag";
 import type { Dictionary } from "@/data/dictionaries";
 import { skills, toolbox, type Skill } from "@/data/skills";
 import type { Locale } from "@/lib/i18n";
-import { SkillBar } from "./SkillBar";
 
 const icons: Record<Skill["icon"], LucideIcon> = {
-  code: CodeXml,
-  git: GitBranch,
-  sheet: Sheet,
+  pipeline: Workflow,
   chart: ChartNoAxesCombined,
-  globe: Globe,
+  database: Database,
+  dashboard: ChartColumnBig,
   brain: Brain,
+  sparkles: Sparkles,
 };
 
 export function Skills({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -49,17 +48,11 @@ export function Skills({ locale, t }: { locale: Locale; t: Dictionary }) {
               delay={(i % 3) * 0.08}
               className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong hover:bg-surface-hover"
             >
-              <div className="flex items-center justify-between">
-                <span className="grid size-11 place-items-center rounded-xl border border-border bg-bg-elevated text-accent-strong">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <span className="font-mono text-xs text-subtle">{skill.level}%</span>
-              </div>
+              <span className="grid size-11 place-items-center rounded-xl border border-border bg-bg-elevated text-accent-strong">
+                <Icon size={20} aria-hidden="true" />
+              </span>
               <h3 className="mt-5 text-lg font-semibold">{name}</h3>
-              <p className="mt-2 mb-5 text-sm leading-relaxed text-muted">
-                {skill.description[locale]}
-              </p>
-              <SkillBar level={skill.level} label={`${name} — ${t.skills.proficiency}`} />
+              <p className="mt-2 text-sm leading-relaxed text-muted">{skill.description[locale]}</p>
             </Reveal>
           );
         })}

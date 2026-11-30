@@ -46,7 +46,6 @@ export const tr: Dictionary = {
     title: "Yetenekler",
     intro: "Her gün kullandıklarım ve sırada olanlar.",
     toolbox: "Araç kutusunda ayrıca",
-    proficiency: "Yetkinlik",
   },
   about: {
     label: "Hakkımda",

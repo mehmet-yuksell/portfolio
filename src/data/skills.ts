@@ -2,34 +2,22 @@ import type { Localized } from "@/lib/i18n";
 
 export interface Skill {
   name: Localized;
-  /** Self-assessed proficiency, 0–100. PLACEHOLDER values — adjust to taste. */
-  level: number;
-  icon: "code" | "git" | "sheet" | "chart" | "globe" | "brain";
+  icon: "pipeline" | "chart" | "database" | "dashboard" | "brain" | "sparkles";
   description: Localized;
 }
 
+/** Skill cards, all on data engineering and AI. No proficiency levels are shown. */
 export const skills: Skill[] = [
   {
-    name: { en: "Python", tr: "Python" },
-    level: 80,
-    icon: "code",
+    name: { en: "Data Engineering", tr: "Veri Mühendisliği" },
+    icon: "pipeline",
     description: {
-      en: "My main language — scripting, data pipelines, Streamlit apps and tests with pytest.",
-      tr: "Ana dilim — script, veri hatları, Streamlit uygulamaları ve pytest ile testler.",
-    },
-  },
-  {
-    name: { en: "Git & GitHub", tr: "Git & GitHub" },
-    level: 75,
-    icon: "git",
-    description: {
-      en: "Branching, pull requests and keeping a clean history across every project.",
-      tr: "Her projede branch, pull request ve temiz bir commit geçmişi.",
+      en: "ETL pipelines in Python that collect, clean and load data reliably. The field I'm heading into.",
+      tr: "Veriyi toplayan, temizleyen ve güvenilir şekilde yükleyen Python ETL hatları. Yöneldiğim alan.",
     },
   },
   {
     name: { en: "Data Analysis", tr: "Veri Analizi" },
-    level: 70,
     icon: "chart",
     description: {
       en: "pandas and NumPy for cleaning, exploring and turning data into decisions.",
@@ -37,30 +25,35 @@ export const skills: Skill[] = [
     },
   },
   {
-    name: { en: "Excel", tr: "Excel" },
-    level: 75,
-    icon: "sheet",
+    name: { en: "SQL & Databases", tr: "SQL ve Veritabanları" },
+    icon: "database",
     description: {
-      en: "Formulas, pivot tables and dashboards for quick business analysis.",
-      tr: "Hızlı iş analizi için formüller, pivot tablolar ve paneller.",
+      en: "Querying and modelling data in PostgreSQL and SQL Server, with joins, CTEs and window functions.",
+      tr: "PostgreSQL ve SQL Server'da join, CTE ve pencere fonksiyonlarıyla veri sorgulama ve modelleme.",
     },
   },
   {
-    name: { en: "Web Development", tr: "Web Geliştirme" },
-    level: 70,
-    icon: "globe",
+    name: { en: "Data Visualization", tr: "Veri Görselleştirme" },
+    icon: "dashboard",
     description: {
-      en: "Next.js, TypeScript and Tailwind CSS for fast, accessible interfaces.",
-      tr: "Hızlı ve erişilebilir arayüzler için Next.js, TypeScript ve Tailwind CSS.",
+      en: "Interactive dashboards with Streamlit and Plotly, like the BIST 100 analysis panel.",
+      tr: "BIST 100 analiz paneli gibi, Streamlit ve Plotly ile etkileşimli paneller.",
     },
   },
   {
-    name: { en: "AI / ML Basics", tr: "Yapay Zekâ / ML Temelleri" },
-    level: 45,
+    name: { en: "Machine Learning", tr: "Makine Öğrenmesi" },
     icon: "brain",
     description: {
-      en: "Core machine-learning concepts and model evaluation — my current focus.",
-      tr: "Temel makine öğrenmesi kavramları ve model değerlendirme — şu anki odağım.",
+      en: "Training and evaluating models with scikit-learn, with honest validation and no data leakage.",
+      tr: "scikit-learn ile model eğitmek ve değerlendirmek; dürüst doğrulama, veri sızıntısı yok.",
+    },
+  },
+  {
+    name: { en: "Generative AI & LLMs", tr: "Üretken YZ ve LLM" },
+    icon: "sparkles",
+    description: {
+      en: "Building with large language models: prompting, embeddings and retrieval-augmented generation (RAG).",
+      tr: "Büyük dil modelleriyle geliştirme: prompt tasarımı, embedding ve getirme destekli üretim (RAG).",
     },
   },
 ];
