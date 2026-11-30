@@ -20,6 +20,7 @@ export const tr: Dictionary = {
     projects: "Projeler",
     skills: "Yetenekler",
     about: "Hakkımda",
+    blog: "Blog",
     contact: "İletişim",
   },
   hero: {
@@ -73,6 +74,22 @@ export const tr: Dictionary = {
     copied: "Kopyalandı!",
     copyFailed: "Kopyalanamadı",
     elsewhere: "Diğer hesaplarım",
+  },
+  blog: {
+    label: "Yazılar",
+    title: "Blog",
+    intro:
+      "Veri ve yapay zekâ üzerine notlar: yol boyunca öğrendiklerim, denediklerim ve geliştirdiklerim.",
+    filterLabel: "Yazıları kategoriye göre filtrele",
+    all: "Tümü",
+    categories: { data: "Veri", ai: "Yapay Zekâ" },
+    minRead: "dk okuma",
+    back: "Tüm yazılar",
+    note: "Not",
+    latestLabel: "Blogdan",
+    latestTitle: "Veri ve yapay zekâ üzerine son yazılar",
+    viewAll: "Tüm yazıları gör",
+    moreTitle: "Okumaya devam et",
   },
   footer: {
     rights: "Tüm hakları saklıdır.",

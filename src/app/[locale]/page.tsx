@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { About } from "@/components/sections/About";
+import { BlogPreview } from "@/components/sections/BlogPreview";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
@@ -37,6 +38,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Projects locale={locale} t={t} />
       <Skills locale={locale} t={t} />
       <About locale={locale} t={t} />
+      <BlogPreview locale={locale} t={t} />
       <Contact t={t} />
     </>
   );

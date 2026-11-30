@@ -37,9 +37,14 @@ All content lives in typed files under `src/data`. You don't need to touch any c
 | `src/data/site.ts`           | Name, email, social links, location, hero stats    |
 | `src/data/projects.ts`       | Project cards (images go in `public/images`)       |
 | `src/data/skills.ts`         | Skill cards, proficiency levels, toolbox chips     |
+| `src/data/posts.ts`          | Blog posts (data & AI), in English and Turkish     |
 | `src/data/dictionaries/*.ts` | UI text in English (`en.ts`) and Turkish (`tr.ts`) |
 
 `tr.ts` is typed against `en.ts`, so a missing translation is a type error.
+
+### Writing a blog post
+
+Add an entry to the top of the `posts` array in `src/data/posts.ts` with a unique `slug`, a `category` (`data` or `ai`), the date, tags, and the title, summary and content in both languages. Content is a list of blocks: paragraphs, `h2` headings, bullet lists, notes and code blocks. Inline text supports `code` and **bold**. The post gets its own page at `/en/blog/<slug>` and `/tr/blog/<slug>`, appears on the blog page, the home page and the sitemap, and is prerendered at build time like every other page.
 
 ## Project structure
 
@@ -48,7 +53,8 @@ src/
   app/          routes, metadata files (sitemap, robots, icons, OG image)
   components/
     layout/     navbar, footer, theme and language switchers
-    sections/   hero, projects, skills, about, contact
+    blog/       post cards, category filter, post body renderer
+    sections/   hero, projects, skills, about, blog preview, contact
     ui/         small reusable building blocks
   data/         editable content
   lib/          i18n, fonts, helpers

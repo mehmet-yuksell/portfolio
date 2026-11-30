@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
@@ -10,8 +11,9 @@ import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
-const sectionIds = ["projects", "skills", "about", "contact"] as const;
-type SectionId = (typeof sectionIds)[number];
+// "blog" is both a section on the home page (latest posts) and its own page.
+const navIds = ["projects", "skills", "about", "blog", "contact"] as const;
+type NavId = (typeof navIds)[number];
 
 interface NavbarProps {
   locale: Locale;
@@ -19,29 +21,35 @@ interface NavbarProps {
 }
 
 export function Navbar({ locale, t }: NavbarProps) {
-  const [active, setActive] = useState<SectionId | null>(null);
+  const pathname = usePathname();
+  const home = `/${locale}`;
+  const onHome = pathname === home || pathname === `${home}/`;
+  const onBlog = pathname.startsWith(`${home}/blog`);
+
+  const [active, setActive] = useState<NavId | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Highlight the section currently in the middle of the viewport.
+  // On the home page, highlight the section currently in the middle of the viewport.
   useEffect(() => {
+    if (!onHome) return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const id = entry.target.id;
           // The hero ("top") has no nav item, so nothing is highlighted there.
-          setActive(id === "top" ? null : (id as SectionId));
+          setActive(id === "top" ? null : (id as NavId));
         }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const id of ["top", ...sectionIds]) {
+    for (const id of ["top", ...navIds]) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -57,6 +65,12 @@ export function Navbar({ locale, t }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const hrefFor = (id: NavId) => {
+    if (id === "blog") return `${home}/blog`;
+    return onHome ? `#${id}` : `${home}#${id}`;
+  };
+  const isActive = (id: NavId) => (onHome ? active === id : id === "blog" && onBlog);
+
   return (
     <header
       className={cn(
@@ -65,10 +79,7 @@ export function Navbar({ locale, t }: NavbarProps) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link
-          href={`/${locale}`}
-          className="group flex items-center gap-2.5 font-mono text-sm font-medium"
-        >
+        <Link href={home} className="group flex items-center gap-2.5 font-mono text-sm font-medium">
           <span className="grid size-8 place-items-center rounded-lg bg-accent text-xs font-semibold text-accent-fg transition-transform group-hover:-rotate-6">
             MY
           </span>
@@ -77,17 +88,19 @@ export function Navbar({ locale, t }: NavbarProps) {
 
         <nav aria-label={t.a11y.mainNav} className="hidden md:block">
           <ul className="flex items-center gap-1">
-            {sectionIds.map((id) => (
+            {navIds.map((id) => (
               <li key={id}>
-                <a
-                  href={`#${id}`}
-                  aria-current={active === id ? "true" : undefined}
+                <Link
+                  href={hrefFor(id)}
+                  aria-current={
+                    isActive(id) ? (id === "blog" && onBlog ? "page" : "true") : undefined
+                  }
                   className={cn(
                     "relative rounded-full px-3.5 py-2 text-sm transition-colors",
-                    active === id ? "text-fg" : "text-muted hover:text-fg",
+                    isActive(id) ? "text-fg" : "text-muted hover:text-fg",
                   )}
                 >
-                  {active === id && (
+                  {isActive(id) && (
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 -z-10 rounded-full border border-border bg-surface-hover"
@@ -95,7 +108,7 @@ export function Navbar({ locale, t }: NavbarProps) {
                     />
                   )}
                   {t.nav[id]}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -129,25 +142,25 @@ export function Navbar({ locale, t }: NavbarProps) {
             transition={{ duration: 0.2, ease: "easeOut" }}
           >
             <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pt-2 pb-5">
-              {sectionIds.map((id, i) => (
+              {navIds.map((id, i) => (
                 <motion.li
                   key={id}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i, duration: 0.2 }}
                 >
-                  <a
-                    href={`#${id}`}
+                  <Link
+                    href={hrefFor(id)}
                     onClick={() => setOpen(false)}
-                    aria-current={active === id ? "true" : undefined}
+                    aria-current={isActive(id) ? "true" : undefined}
                     className={cn(
                       "flex items-center justify-between rounded-xl px-4 py-3 text-base",
-                      active === id ? "bg-surface-hover text-fg" : "text-muted hover:text-fg",
+                      isActive(id) ? "bg-surface-hover text-fg" : "text-muted hover:text-fg",
                     )}
                   >
                     {t.nav[id]}
                     <span className="font-mono text-xs text-subtle">0{i + 1}</span>
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>

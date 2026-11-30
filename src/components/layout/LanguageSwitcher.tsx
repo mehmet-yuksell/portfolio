@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { locales, localeNames, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
+  // Keep the reader on the same page: /en/blog/x <-> /tr/blog/x.
+  const pathname = usePathname();
+  const rest = pathname.startsWith(`/${locale}/`) ? pathname.slice(locale.length + 1) : "";
+
   return (
     <nav aria-label={label} className="flex items-center rounded-full border border-border p-0.5">
       {locales.map((code) => {
@@ -10,7 +17,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         return (
           <Link
             key={code}
-            href={`/${code}`}
+            href={`/${code}${rest}`}
             hrefLang={code}
             lang={code}
             aria-current={active ? "page" : undefined}
