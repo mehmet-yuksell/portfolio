@@ -65,6 +65,17 @@ export const skills: Skill[] = [
   },
 ];
 
+/**
+ * Skills shown in the hero terminal card, in this order (picked by icon from `skills`, so names and
+ * levels always match the skill grid). Python, data and AI first, then web development, which most
+ * of the projects are built with.
+ */
+const terminalOrder: Skill["icon"][] = ["code", "chart", "brain", "globe"];
+
+export const terminalSkills: Skill[] = terminalOrder.flatMap((icon) =>
+  skills.filter((skill) => skill.icon === icon),
+);
+
 /** Smaller tools shown as chips under the skill grid. */
 export const toolbox: string[] = [
   "pandas",
