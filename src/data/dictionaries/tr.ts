@@ -26,7 +26,7 @@ export const tr: Dictionary = {
   hero: {
     status: "Yeni fırsatlara açığım",
     greeting: "Merhaba, ben",
-    role: "Yazılım, veri hatları ve yapay zekâ destekli araçlar geliştiren Python geliştirici ve YBS öğrencisi.",
+    role: "Veriyle çalışan, Python ile projeler geliştiren YBS öğrencisi.",
     primaryCta: "Projeleri gör",
     secondaryCta: "İletişime geç",
     downloadCv: "CV indir",
@@ -48,7 +48,7 @@ export const tr: Dictionary = {
   skills: {
     label: "Araç kutusu",
     title: "Yetenekler",
-    intro: "Her gün kullandıklarım ve sırada olanlar.",
+    intro: "Projelerimde veriyle nasıl çalıştığım.",
     toolbox: "Araç kutusunda ayrıca",
   },
   about: {

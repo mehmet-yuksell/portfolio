@@ -1,12 +1,4 @@
-import {
-  Brain,
-  ChartColumnBig,
-  ChartNoAxesCombined,
-  Database,
-  Sparkles,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
+import { ChartNoAxesCombined, Database, Sparkles, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
@@ -15,11 +7,8 @@ import { skills, toolbox, type Skill } from "@/data/skills";
 import type { Locale } from "@/lib/i18n";
 
 const icons: Record<Skill["icon"], LucideIcon> = {
-  pipeline: Workflow,
   chart: ChartNoAxesCombined,
   database: Database,
-  dashboard: ChartColumnBig,
-  brain: Brain,
   sparkles: Sparkles,
 };
 
@@ -37,7 +26,7 @@ export function Skills({ locale, t }: { locale: Locale; t: Dictionary }) {
         intro={t.skills.intro}
       />
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-4 md:grid-cols-3">
         {skills.map((skill, i) => {
           const Icon = icons[skill.icon];
           const name = skill.name[locale];
@@ -45,7 +34,7 @@ export function Skills({ locale, t }: { locale: Locale; t: Dictionary }) {
             <Reveal
               as="li"
               key={skill.name.en}
-              delay={(i % 3) * 0.08}
+              delay={i * 0.08}
               className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong hover:bg-surface-hover"
             >
               <span className="grid size-11 place-items-center rounded-xl border border-border bg-bg-elevated text-accent-strong">

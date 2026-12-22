@@ -24,7 +24,7 @@ export const en = {
   hero: {
     status: "Available for work",
     greeting: "Hi, I'm",
-    role: "Python developer & MIS student building software, data pipelines and AI-powered tools.",
+    role: "MIS student who works with data and builds projects in Python.",
     primaryCta: "View projects",
     secondaryCta: "Get in touch",
     downloadCv: "Download CV",
@@ -45,7 +45,7 @@ export const en = {
   skills: {
     label: "Toolkit",
     title: "Skills",
-    intro: "What I work with day to day, and where I'm heading next.",
+    intro: "How I work with data in my projects.",
     toolbox: "Also in the toolbox",
   },
   about: {
