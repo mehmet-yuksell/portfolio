@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "lucide-react": "1.65.0",
+    "lucide-react": "1.94.0",
     "motion": "14.8.0",
     "next": "16.4.6",
     "react": "19.3.0",
