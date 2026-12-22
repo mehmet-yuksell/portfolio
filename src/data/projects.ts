@@ -1,12 +1,15 @@
 import type { Localized } from "@/lib/i18n";
 
+export type ProjectSlug =
+  "sentinelscope" | "bist-100-technical-analysis" | "mombykind" | "cozy-sort";
+
 export interface ProjectLink {
   kind: "live" | "github";
   href: string;
 }
 
 export interface Project {
-  slug: string;
+  slug: ProjectSlug;
   title: Localized;
   category: Localized;
   description: Localized;
@@ -45,7 +48,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "bist30",
+    slug: "bist-100-technical-analysis",
     title: { en: "BIST 100 Technical Analysis", tr: "BIST 100 Teknik Analiz Paneli" },
     category: { en: "Data", tr: "Veri" },
     description: {
@@ -125,3 +128,7 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}

@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Tag } from "@/components/ui/Tag";
 import type { ProjectLink } from "@/data/projects";
@@ -10,6 +11,7 @@ import { externalLinkProps } from "@/lib/utils";
 
 export interface ProjectCardProps {
   index: number;
+  href: string;
   title: string;
   category: string;
   description: string;
@@ -17,13 +19,14 @@ export interface ProjectCardProps {
   image: { src: string; alt: string; width: number; height: number };
   tags: string[];
   links: ProjectLink[];
-  labels: { live: string; code: string; stack: string; newTab: string };
+  labels: { details: string; live: string; code: string; stack: string; newTab: string };
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectCard({
   index,
+  href,
   title,
   category,
   description,
@@ -58,7 +61,11 @@ export function ProjectCard({
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+          <h3 className="text-xl font-semibold tracking-tight">
+            <Link href={href} className="transition-colors hover:text-accent-strong">
+              {title}
+            </Link>
+          </h3>
           <span className="font-mono text-xs text-subtle" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -80,6 +87,13 @@ export function ProjectCard({
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
+          <Link
+            href={href}
+            aria-label={`${title} — ${labels.details}`}
+            className="inline-flex h-9 items-center rounded-full border border-border-strong px-4 text-xs font-medium text-fg transition-colors hover:bg-surface-hover"
+          >
+            {labels.details}
+          </Link>
           {links.map((link) => {
             const isLive = link.kind === "live";
             const text = isLive ? labels.live : labels.code;

@@ -25,6 +25,7 @@ export function Navbar({ locale, t }: NavbarProps) {
   const home = `/${locale}`;
   const onHome = pathname === home || pathname === `${home}/`;
   const onBlog = pathname.startsWith(`${home}/blog`);
+  const onProject = pathname.startsWith(`${home}/projects/`);
 
   const [active, setActive] = useState<NavId | null>(null);
   const [open, setOpen] = useState(false);
@@ -69,7 +70,8 @@ export function Navbar({ locale, t }: NavbarProps) {
     if (id === "blog") return `${home}/blog`;
     return onHome ? `#${id}` : `${home}#${id}`;
   };
-  const isActive = (id: NavId) => (onHome ? active === id : id === "blog" && onBlog);
+  const isActive = (id: NavId) =>
+    onHome ? active === id : (id === "blog" && onBlog) || (id === "projects" && onProject);
 
   return (
     <header

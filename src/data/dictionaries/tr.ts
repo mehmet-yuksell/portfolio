@@ -29,6 +29,7 @@ export const tr: Dictionary = {
     role: "Yazılım, veri hatları ve yapay zekâ destekli araçlar geliştiren Python geliştirici ve YBS öğrencisi.",
     primaryCta: "Projeleri gör",
     secondaryCta: "İletişime geç",
+    downloadCv: "CV indir",
     scroll: "Kaydır",
     terminalTitle: "~/mehmet — skills.py",
   },
@@ -40,6 +41,9 @@ export const tr: Dictionary = {
     live: "Canlı demo",
     code: "Kaynak kod",
     stack: "Kullanılan teknolojiler",
+    details: "Detaylar",
+    back: "Tüm projeler",
+    moreTitle: "Diğer projeler",
   },
   skills: {
     label: "Araç kutusu",

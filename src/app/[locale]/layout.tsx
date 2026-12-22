@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -103,6 +104,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           </main>
           <Footer t={t} />
         </MotionProvider>
+        {/* Cookieless page views, served from this domain. The script only exists on Vercel. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

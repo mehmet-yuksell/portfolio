@@ -14,7 +14,7 @@ Please email **mehmetyuksell475@gmail.com** with details and steps to reproduce.
 - [x] No `dangerouslySetInnerHTML`, `eval` or inline event handlers. JSON-LD is rendered as escaped text.
 - [x] Every external link uses `rel="noopener noreferrer"`.
 - [x] Images are local only (`images.remotePatterns` is empty and SVG optimisation is disabled).
-- [x] Fonts are self-hosted via `next/font`. No third-party scripts, trackers, analytics or CDNs.
+- [x] Fonts are self-hosted via `next/font`. No third-party scripts or CDNs. The only analytics is Vercel Web Analytics: cookieless page views, loaded from the site's own domain, and only on Vercel deployments.
 - [x] Error boundaries never render error messages or stack traces. There is a custom, bilingual 404 page (`src/app/global-not-found.tsx`), served statically for every unknown URL.
 - [x] No secrets in the repo. `.env*` files are git-ignored and `.env.example` documents that none are needed.
 - [x] Exact dependency versions, a committed `package-lock.json` and `npm audit` in CI.

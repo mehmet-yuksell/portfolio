@@ -1,14 +1,17 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { Dictionary } from "@/data/dictionaries";
 import { site, stats } from "@/data/site";
 import { terminalModules } from "@/data/skills";
+import { cvHref } from "@/lib/cv";
 import type { Locale } from "@/lib/i18n";
 import { HeroIntro } from "./HeroIntro";
 import { TerminalCard } from "./TerminalCard";
 
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
   const modules = terminalModules.map((name) => name[locale]);
+
+  const cv = cvHref(locale);
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
@@ -54,6 +57,12 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
               <Mail size={16} aria-hidden="true" />
               {t.hero.secondaryCta}
             </ButtonLink>
+            {cv ? (
+              <ButtonLink href={cv} variant="secondary" external>
+                <Download size={16} aria-hidden="true" />
+                {t.hero.downloadCv}
+              </ButtonLink>
+            ) : null}
           </div>
 
           <dl className="mt-12 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/data/posts";
+import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { locales } from "@/lib/i18n";
 
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries("", 1, now, "monthly"),
     ...entries("/blog", 0.8, now, "weekly"),
+    ...projects.flatMap((project) => entries(`/projects/${project.slug}`, 0.8, now, "monthly")),
     ...posts.flatMap((post) =>
       entries(`/blog/${post.slug}`, 0.7, new Date(`${post.date}T00:00:00Z`), "monthly"),
     ),

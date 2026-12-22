@@ -27,6 +27,7 @@ export const en = {
     role: "Python developer & MIS student building software, data pipelines and AI-powered tools.",
     primaryCta: "View projects",
     secondaryCta: "Get in touch",
+    downloadCv: "Download CV",
     scroll: "Scroll",
     terminalTitle: "~/mehmet — skills.py",
   },
@@ -37,6 +38,9 @@ export const en = {
     live: "Live demo",
     code: "Source code",
     stack: "Tech stack",
+    details: "Details",
+    back: "All projects",
+    moreTitle: "More projects",
   },
   skills: {
     label: "Toolkit",

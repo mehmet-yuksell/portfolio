@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: [site.name],
       tags: post.tags,
     },
-    twitter: { title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

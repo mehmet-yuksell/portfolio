@@ -228,11 +228,159 @@ def answer(question: str) -> str:
 `,
 );
 
+const pineRma = code(
+  "python",
+  `
+def rma(series: pd.Series, length: int) -> pd.Series:
+    values = series.to_numpy(dtype=float).tolist()
+    seed = series.rolling(length).mean().to_numpy().tolist()
+    out = [math.nan] * len(values)
+    alpha = 1.0 / length
+    prev = math.nan
+    for i, value in enumerate(values):
+        prev = seed[i] if math.isnan(prev) else alpha * value + (1 - alpha) * prev
+        out[i] = prev
+    return pd.Series(out, index=series.index, dtype=float)
+`,
+);
+
+const pineCross = code(
+  "python",
+  `
+def crossover(a: pd.Series, b: pd.Series) -> pd.Series:
+    return (a > b) & (a.shift(1) <= b.shift(1))
+`,
+);
+
+const pineState = code(
+  "python",
+  `
+# simplified
+for i in range(n):
+    if in_position and (close[i] < stop or strong_sell[i]):
+        in_position = False
+    if buy[i] and not in_position:
+        in_position = True
+        stop = close[i] - 2 * atr[i]
+        signals.append(i)
+`,
+);
+
 /* ------------------------------------------------------------------------------------------------
  * Posts, newest first
  * ---------------------------------------------------------------------------------------------- */
 
 export const posts: Post[] = [
+  {
+    slug: "pine-script-to-python",
+    category: "data",
+    date: "2026-12-22",
+    tags: ["Python", "pandas", "Pine Script", "Testing"],
+    title: {
+      en: "Porting a Pine Script indicator to Python: the details that change the signals",
+      tr: "Pine Script göstergesini Python'a taşımak: sinyali değiştiren ayrıntılar",
+    },
+    summary: {
+      en: "Lessons from my BIST 100 dashboard: how averages start, what counts as a cross, missing values, open positions and stock splits.",
+      tr: "BIST 100 panelimden notlar: ortalamaların nasıl başladığı, neyin kesişim sayıldığı, eksik değerler, açık pozisyonlar ve hisse bölünmeleri.",
+    },
+    content: {
+      en: [
+        {
+          type: "p",
+          text: "My BIST 100 dashboard gets its signals from two TradingView indicators written in Pine Script. To scan a hundred stocks at once, I needed the same rules in Python. The formulas looked like the easy part. The details below are where a port goes wrong without raising a single error.",
+        },
+        { type: "h2", text: "The same average, a different start" },
+        {
+          type: "p",
+          text: "RSI, ATR and ADX all use Wilder's smoothing, which Pine calls `ta.rma`. The obvious pandas version is `ewm(alpha=1/length, adjust=False)`. But that starts from the first value, while Pine starts from the simple average of the first `length` values. The results get closer over time, but early bars differ, and a score near a threshold can land on the other side of it.",
+        },
+        pineRma,
+        {
+          type: "p",
+          text: "The loop runs over plain Python lists on purpose. Reading NumPy values one at a time is noticeably slower, and the scan runs this function several times for each stock.",
+        },
+        { type: "h2", text: "What counts as a cross" },
+        {
+          type: "p",
+          text: "A crossover means “above now, not above before”. The previous bar needs `<=`, not `<`. If two averages were exactly equal yesterday and one is higher today, Pine counts it as a cross. With a strict comparison, that signal silently disappears.",
+        },
+        pineCross,
+        { type: "h2", text: "Missing values" },
+        {
+          type: "p",
+          text: "In Pine, comparing anything with `na` gives false. Comparisons with NaN in pandas do the same, so most rules carry over. The trap is negation: `~(rsi >= 75)` is **true** when the RSI is missing. Every negated condition needs a second look.",
+        },
+        { type: "h2", text: "Some rules need memory" },
+        {
+          type: "p",
+          text: "The indicator does not show a second buy while a position is open, and the stop depends on the price and ATR at the moment of entry. Each bar depends on what happened before it, so this part is a small state machine that walks through the bars one by one.",
+        },
+        pineState,
+        { type: "h2", text: "The data is part of the port" },
+        {
+          type: "p",
+          text: "Correct formulas still give wrong signals on different prices. TradingView's default chart adjusts for splits but not for dividends, so the Python side has to use the same kind of price. Yahoo Finance also misses some splits. Borsa İstanbul limits daily moves to about ±10%, so a much larger gap at the open points to a missing split, and the panel repairs it.",
+        },
+        { type: "h2", text: "How I check it" },
+        {
+          type: "p",
+          text: "The building blocks are tested against values worked out by hand from Pine's definitions. Other tests check the rules: the weights add up to 100, no buy appears in a steady downtrend, and a stop closes the position.",
+        },
+        {
+          type: "note",
+          text: "Small differences from TradingView remain. Indicators such as EMA and Supertrend depend on their own past, and the two sources do not always start on the same date. This project is educational and not investment advice.",
+        },
+      ],
+      tr: [
+        {
+          type: "p",
+          text: "BIST 100 panelim sinyallerini Pine Script ile yazılmış iki TradingView göstergesinden alıyor. Yüz hisseyi aynı anda taramak için aynı kurallara Python'da ihtiyacım vardı. Formüller işin kolay kısmı gibi görünüyordu. Aşağıdaki ayrıntılar ise bir aktarımın tek bir hata bile vermeden yanlış çalıştığı yerler.",
+        },
+        { type: "h2", text: "Aynı ortalama, farklı başlangıç" },
+        {
+          type: "p",
+          text: "RSI, ATR ve ADX, Pine'ın `ta.rma` dediği Wilder düzeltmesini kullanır. pandas'ta akla ilk gelen karşılığı `ewm(alpha=1/length, adjust=False)` olur. Ama bu ilk değerle başlar, Pine ise ilk `length` değerin basit ortalamasıyla. Sonuçlar zamanla yakınlaşır, ama ilk mumlar farklıdır ve eşiğe yakın bir skor öbür tarafa geçebilir.",
+        },
+        pineRma,
+        {
+          type: "p",
+          text: "Döngü bilerek düz Python listeleri üzerinde dönüyor. NumPy değerlerini tek tek okumak belirgin şekilde daha yavaş ve tarama bu fonksiyonu her hisse için birkaç kez çalıştırıyor.",
+        },
+        { type: "h2", text: "Kesişim tam olarak nedir" },
+        {
+          type: "p",
+          text: "Yukarı kesişim “şimdi üstünde, önce üstünde değildi” demektir. Önceki mumda `<` değil `<=` gerekir. İki ortalama dün tam eşitse ve biri bugün daha yüksekse Pine bunu kesişim sayar. Katı karşılaştırma kullanırsan o sinyal sessizce kaybolur.",
+        },
+        pineCross,
+        { type: "h2", text: "Eksik değerler" },
+        {
+          type: "p",
+          text: "Pine'da `na` ile yapılan her karşılaştırma yanlış döner. pandas'ta NaN karşılaştırmaları da öyledir, bu yüzden kuralların çoğu olduğu gibi taşınır. Tuzak olumsuzlamada: RSI eksikken `~(rsi >= 75)` **doğru** döner. Olumsuzlanan her koşula ikinci kez bakmak gerekir.",
+        },
+        { type: "h2", text: "Bazı kurallar hafıza ister" },
+        {
+          type: "p",
+          text: "Gösterge, pozisyon açıkken ikinci bir alım göstermez; stop da giriş anındaki fiyata ve ATR'ye bağlıdır. Her mum kendinden öncekilere bağlı olduğu için bu kısım mumları tek tek gezen küçük bir durum makinesidir.",
+        },
+        pineState,
+        { type: "h2", text: "Veri de aktarımın parçası" },
+        {
+          type: "p",
+          text: "Doğru formüller farklı fiyatlarla yine yanlış sinyal verir. TradingView'in varsayılan grafiği fiyatı bölünmelere göre düzeltir, temettüye göre düzeltmez; Python tarafı da aynı tür fiyatı kullanmalı. Yahoo Finance bazı bölünmeleri de kaçırır. Borsa İstanbul'da günlük hareket yaklaşık ±%10 ile sınırlıdır, bu yüzden açılıştaki çok daha büyük bir boşluk eksik bir bölünmeye işaret eder ve panel bunu onarır.",
+        },
+        { type: "h2", text: "Nasıl kontrol ediyorum" },
+        {
+          type: "p",
+          text: "Yapı taşları, Pine'ın tanımlarından elle hesaplanmış değerlerle test ediliyor. Diğer testler kuralları kontrol ediyor: ağırlıkların toplamı 100, düzenli bir düşüşte alım sinyali çıkmıyor ve stop pozisyonu kapatıyor.",
+        },
+        {
+          type: "note",
+          text: "TradingView ile küçük farklar kalıyor. EMA ve Supertrend gibi göstergeler kendi geçmişine bağlıdır ve iki kaynağın verisi her zaman aynı tarihte başlamaz. Bu eğitim amaçlı bir projedir, yatırım tavsiyesi değildir.",
+        },
+      ],
+    },
+  },
   {
     slug: "rag-explained",
     category: "ai",

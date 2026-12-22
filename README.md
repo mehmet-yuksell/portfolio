@@ -36,11 +36,16 @@ All content lives in typed files under `src/data`. You don't need to touch any c
 | ---------------------------- | -------------------------------------------------- |
 | `src/data/site.ts`           | Name, email, social links, location, hero stats    |
 | `src/data/projects.ts`       | Project cards (images go in `public/images`)       |
+| `src/data/projectDetails.ts` | Case study on each project's own page              |
 | `src/data/skills.ts`         | Skill cards, proficiency levels, toolbox chips     |
 | `src/data/posts.ts`          | Blog posts (data & AI), in English and Turkish     |
 | `src/data/dictionaries/*.ts` | UI text in English (`en.ts`) and Turkish (`tr.ts`) |
 
 `tr.ts` is typed against `en.ts`, so a missing translation is a type error.
+
+### CV
+
+Add `mehmet-yuksel-cv-en.pdf` and `mehmet-yuksel-cv-tr.pdf` to `public/cv`. The download button appears for each language that has a file.
 
 ### Writing a blog post
 

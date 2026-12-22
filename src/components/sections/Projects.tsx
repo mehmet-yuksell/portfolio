@@ -6,6 +6,7 @@ import { ProjectCard } from "./ProjectCard";
 
 export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
   const labels = {
+    details: t.projects.details,
     live: t.projects.live,
     code: t.projects.code,
     stack: t.projects.stack,
@@ -30,6 +31,7 @@ export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
           <li key={project.slug}>
             <ProjectCard
               index={index}
+              href={`/${locale}/projects/${project.slug}`}
               title={project.title[locale]}
               category={project.category[locale]}
               description={project.description[locale]}
