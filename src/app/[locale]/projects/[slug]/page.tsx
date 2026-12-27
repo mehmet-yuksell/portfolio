@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <h2 id="more-title" className="mb-8 text-2xl font-semibold tracking-tight">
           {t.projects.moreTitle}
         </h2>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((p) => (
             <li key={p.slug}>
               <Link

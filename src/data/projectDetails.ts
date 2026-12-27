@@ -161,6 +161,95 @@ export const projectDetails: Record<ProjectSlug, Localized<Block[]>> = {
     ],
   },
 
+  "sp500-pullback-scanner": {
+    en: [
+      { type: "h2", text: "The problem" },
+      {
+        type: "p",
+        text: "Finding stocks that have fallen is easy. Knowing how often buying after such a fall made money, and how often it lost money, is harder. This dashboard scans the S&P 500 after every market close, gives a 0–100 score to stocks that pulled back sharply within an uptrend, and shows the past results of similar scores, losses included.",
+      },
+      { type: "h2", text: "How it works" },
+      {
+        type: "ul",
+        items: [
+          "A **GitHub Actions** job runs on weekdays after the US close. It downloads prices for about 500 stocks from Yahoo Finance, scores them and writes the result to a separate branch. A second run the same evening is the backup of the first.",
+          "Filters come first: the close must be at least 5% above the 200-day average, and stocks that gapped down sharply at the open or had an unusual one-day fall are left out. The score is the sum of six measures, such as the 2-day RSI and the 5-day fall.",
+          "The rule buys at the next day's open. It sells at the open after the price closes above its 5-day average, and on the tenth day at the latest.",
+          "The **Streamlit** app only reads the finished result, so it does not download 500 stocks for every visitor. It also has a candlestick chart for each stock, a watchlist kept in the browser and a live scorecard.",
+        ],
+      },
+      { type: "h2", text: "The hard parts" },
+      {
+        type: "p",
+        text: "**Testing without hindsight.** If past years are tested with today's S&P 500 list, the companies that went bankrupt or left the index disappear, and the results look better than they were. The backtest uses the companies that were in the index on each day. The rule was chosen on 2005–2020 data, frozen, and then tested once on 2021–2026.",
+      },
+      {
+        type: "p",
+        text: "**A price that looks final but is not.** During the session, Yahoo returns the current price in the place of the close. A close counts as final only if the price was requested after the market had closed. Before that, the score is marked as an early signal and is not recorded.",
+      },
+      {
+        type: "p",
+        text: "**A record that stays as it was written.** Each day's candidates are saved before the next open, when the trade would start. If a past row was changed or deleted, the job stops without publishing. A missed day is not filled in later; it stays visible as a gap.",
+      },
+      { type: "h2", text: "Result" },
+      {
+        type: "p",
+        text: "In the 2021–2026 test, stocks that scored 60 or more gave 4,262 trades. 67.4% of them closed with a profit and 32.6% with a loss, and the average result per trade was +0.75% after a 0.2% cost. More than half of that came from the market itself: on the same days, all S&P 500 stocks averaged +0.41% under the same exit rule.",
+      },
+      {
+        type: "p",
+        text: "As a portfolio of up to 10 stocks, the rule did **not** beat simply holding SPY, an S&P 500 fund, in the same years: about 7.5% a year against 13.9%. The dashboard states this openly. The live scorecard started on 24 December 2026, and pytest tests run on every push.",
+      },
+      {
+        type: "note",
+        text: "This is an educational project, not investment advice. Past results do not predict future ones, and any trade can lose money. Prices can be delayed or wrong. The interface is in Turkish.",
+      },
+    ],
+    tr: [
+      { type: "h2", text: "Problem" },
+      {
+        type: "p",
+        text: "Düşen hisseleri bulmak kolaydır. Böyle bir düşüşten sonra alım yapmanın ne sıklıkta kazandırdığını, ne sıklıkta kaybettirdiğini bilmek daha zordur. Bu panel her işlem gününün kapanışından sonra S&P 500'ü tarar, yükseliş trendindeyken sert geri çekilen hisselere 0-100 arası skor verir ve benzer skorların geçmiş sonucunu zararlarıyla birlikte gösterir.",
+      },
+      { type: "h2", text: "Nasıl çalışıyor" },
+      {
+        type: "ul",
+        items: [
+          "**GitHub Actions** işi hafta içi ABD kapanışından sonra çalışır. Yaklaşık 500 hissenin fiyatını Yahoo Finance'ten indirir, skorları hesaplar ve sonucu ayrı bir dala yazar. Aynı akşamki ikinci çalışma ilkinin yedeğidir.",
+          "Önce süzgeçler uygulanır: kapanış 200 günlük ortalamanın en az %5 üstünde olmalıdır; açılışta sert bir boşlukla düşen ya da bir günde olağan dışı düşen hisseler elenir. Skor, 2 günlük RSI ve 5 günlük düşüş gibi altı ölçünün toplamıdır.",
+          "Kurala göre alış, ertesi günün açılışında yapılır. Satış, fiyat 5 günlük ortalamanın üstünde kapandığında bir sonraki açılışta, en geç onuncu gündedir.",
+          "**Streamlit** uygulaması yalnızca hazır sonucu okur; her ziyaretçi için 500 hisse indirmez. Her hisse için mum grafiği, tarayıcıda saklanan bir takip listesi ve canlı karne de var.",
+        ],
+      },
+      { type: "h2", text: "Zor kısımlar" },
+      {
+        type: "p",
+        text: "**Geçmişi bugünün bilgisiyle sınamamak.** Geçmiş yıllar bugünün S&P 500 listesiyle test edilirse batan ve endeksten çıkan şirketler kaybolur, sonuçlar olduğundan iyi görünür. Bu yüzden testte her gün için o gün endekste olan şirketler kullanıldı. Kural 2005-2020 verisiyle seçildi, donduruldu ve 2021-2026'da bir kez sınandı.",
+      },
+      {
+        type: "p",
+        text: "**Kesin görünen ama kesin olmayan fiyat.** Yahoo, seans sürerken kapanışın yerinde o anki fiyatı verir. Bir kapanış ancak fiyat piyasa kapandıktan sonra istendiyse kesin sayılır. Öncesinde skor “Ön sinyal” diye işaretlenir ve kaydedilmez.",
+      },
+      {
+        type: "p",
+        text: "**Yazıldığı gibi kalan kayıt.** Her günün adayları, işlemin başlayacağı ertesi açılıştan önce kaydedilir. Eski bir satır değişmiş ya da silinmişse iş, sonucu yayınlamadan durur. Kaçan gün sonradan doldurulmaz, boşluk olarak görünür.",
+      },
+      { type: "h2", text: "Sonuç" },
+      {
+        type: "p",
+        text: "2021-2026 testinde skoru 60 ve üstü olan hisselerde 4.262 işlem oluştu. Bunların %67,4'ü kârla, %32,6'sı zararla kapandı; işlem başına ortalama sonuç, %0,2 maliyet düşüldükten sonra +%0,75 oldu. Bunun yarısından fazlası piyasanın kendisinden geldi: aynı günlerde tüm S&P 500 hisselerinin aynı çıkış kuralıyla ortalaması +%0,41'di.",
+      },
+      {
+        type: "p",
+        text: "Kural, en fazla 10 hisselik bir portföy olarak aynı yıllarda SPY'yi (S&P 500 fonu) alıp tutmayı **geçmedi**: yılda yaklaşık %7,5'e karşı %13,9. Panel bunu açıkça yazar. Canlı karne 24 Aralık 2026'da başladı; pytest testleri her push'ta çalışıyor.",
+      },
+      {
+        type: "note",
+        text: "Eğitim amaçlı bir projedir, yatırım tavsiyesi değildir. Geçmiş sonuçlar geleceği göstermez ve her işlem zararla kapanabilir. Fiyatlar gecikmeli ya da hatalı olabilir.",
+      },
+    ],
+  },
+
   mombykind: {
     en: [
       { type: "h2", text: "The problem" },

@@ -32,7 +32,7 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: "4", label: { en: "Shipped projects", tr: "Yayınlanmış proje" } },
+  { value: "5", label: { en: "Shipped projects", tr: "Yayınlanmış proje" } },
   { value: { en: "3rd", tr: "3." }, label: { en: "Year in MIS", tr: "YBS sınıfı" } },
   { value: "15+", label: { en: "Tools & technologies", tr: "Araç ve teknoloji" } },
 ];

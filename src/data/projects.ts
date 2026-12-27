@@ -1,7 +1,11 @@
 import type { Localized } from "@/lib/i18n";
 
 export type ProjectSlug =
-  "sentinelscope" | "bist-100-technical-analysis" | "mombykind" | "cozy-sort";
+  | "sentinelscope"
+  | "bist-100-technical-analysis"
+  | "sp500-pullback-scanner"
+  | "mombykind"
+  | "cozy-sort";
 
 export interface ProjectLink {
   kind: "live" | "github";
@@ -73,6 +77,30 @@ export const projects: Project[] = [
       { kind: "live", href: "https://bist30-opsputfhf9b9i6kkjnyefc.streamlit.app/" },
       { kind: "github", href: "https://github.com/mehmet-yuksell/Bist30" },
     ],
+  },
+  {
+    slug: "sp500-pullback-scanner",
+    title: { en: "S&P 500 Pullback Scanner", tr: "ABD Kısa Vade Alım Paneli" },
+    category: { en: "Data", tr: "Veri" },
+    description: {
+      en: "A Streamlit dashboard that scans the S&P 500 after every market close, finds stocks that pulled back sharply within an uptrend, and shows how similar scores turned out in the past.",
+      tr: "S&P 500'ü her işlem gününün kapanışından sonra tarayan Streamlit paneli: yükseliş trendindeyken sert geri çekilen hisseleri bulur ve benzer skorların geçmiş sonucunu gösterir.",
+    },
+    highlight: {
+      en: "Candidates are recorded before the next market open, and a check rejects any change to past records.",
+      tr: "Adaylar ertesi açılıştan önce kaydedilir; eski kayıtları değiştiren bir güncelleme otomatik olarak reddedilir.",
+    },
+    image: {
+      src: "/images/sp500-pullback-scanner.webp",
+      alt: {
+        en: "Hasbro (HAS) daily candlestick chart with 5-day and 200-day averages, blue buy markers and a white exit marker",
+        tr: "5 ve 200 günlük ortalamalar, mavi alış ve beyaz çıkış işaretleriyle Hasbro (HAS) günlük mum grafiği",
+      },
+      width: 1600,
+      height: 900,
+    },
+    tags: ["Python", "Streamlit", "pandas", "Plotly", "GitHub Actions", "pytest"],
+    links: [{ kind: "github", href: "https://github.com/mehmet-yuksell/abd-borsasi" }],
   },
   {
     slug: "mombykind",
