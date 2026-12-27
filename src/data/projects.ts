@@ -100,7 +100,10 @@ export const projects: Project[] = [
       height: 900,
     },
     tags: ["Python", "Streamlit", "pandas", "Plotly", "GitHub Actions", "pytest"],
-    links: [{ kind: "github", href: "https://github.com/mehmet-yuksell/abd-borsasi" }],
+    links: [
+      { kind: "live", href: "https://abd-borsas.streamlit.app/" },
+      { kind: "github", href: "https://github.com/mehmet-yuksell/abd-borsasi" },
+    ],
   },
   {
     slug: "mombykind",

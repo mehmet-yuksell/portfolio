@@ -202,7 +202,7 @@ export const projectDetails: Record<ProjectSlug, Localized<Block[]>> = {
       },
       {
         type: "note",
-        text: "This is an educational project, not investment advice. Past results do not predict future ones, and any trade can lose money. Prices can be delayed or wrong. The interface is in Turkish.",
+        text: "This is an educational project, not investment advice. Past results do not predict future ones, and any trade can lose money. Prices can be delayed or wrong. The interface is in Turkish, and the demo may need a moment to wake up if nobody has used it for a while.",
       },
     ],
     tr: [
@@ -245,7 +245,7 @@ export const projectDetails: Record<ProjectSlug, Localized<Block[]>> = {
       },
       {
         type: "note",
-        text: "Eğitim amaçlı bir projedir, yatırım tavsiyesi değildir. Geçmiş sonuçlar geleceği göstermez ve her işlem zararla kapanabilir. Fiyatlar gecikmeli ya da hatalı olabilir.",
+        text: "Eğitim amaçlı bir projedir, yatırım tavsiyesi değildir. Geçmiş sonuçlar geleceği göstermez ve her işlem zararla kapanabilir. Fiyatlar gecikmeli ya da hatalı olabilir. Demo bir süredir kullanılmadıysa açılması biraz zaman alabilir.",
       },
     ],
   },
